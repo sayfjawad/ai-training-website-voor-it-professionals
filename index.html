@@ -225,30 +225,9 @@ p:last-child{margin-bottom:0}
 
 <section class="register-cta" id="register">
   <div class="wrap">
-    <span class="eyebrow" data-i18n="reg_eyebrow">Klaar om mee te doen?</span>
-    <h2 data-i18n="reg_h">Aanmelden</h2>
-    <p data-i18n="reg_p">Wil je deelnemen aan deze masterclass? Vul je gegevens in om je aan te melden. Je ontvangt een bevestiging per e-mail.</p>
-
-    <form class="reg-form" id="reg-form" novalidate>
-      <div class="reg-row">
-        <div><label for="fn" data-i18n="f_fn">Voornaam *</label><input id="fn" autocomplete="given-name" required></div>
-        <div><label for="ln" data-i18n="f_ln">Achternaam *</label><input id="ln" autocomplete="family-name" required></div>
-      </div>
-      <label for="em" data-i18n="f_em">E-mailadres *</label>
-      <input id="em" type="email" autocomplete="email" required>
-      <div class="reg-row">
-        <div><label for="org" data-i18n="f_org">Organisatie <span class="opt">(optioneel)</span></label><input id="org" autocomplete="organization"></div>
-        <div><label for="ph" data-i18n="f_ph">Telefoon <span class="opt">(optioneel)</span></label><input id="ph" type="tel" autocomplete="tel"></div>
-      </div>
-      <button class="reg-submit" type="submit" id="reg-btn" data-i18n="f_btn">Verstuur aanmelding</button>
-      <div class="reg-err" id="reg-err"></div>
-    </form>
-
-    <div class="reg-ok" id="reg-ok" style="display:none">
-      <h3 data-i18n="ok_h">Bedankt! 🎉</h3>
-      <p id="reg-ok-text"></p>
-      <p class="reg-note-small" data-i18n="ok_note">E-mail niet ontvangen? Controleer je spammap of mail naar info@stichtingduurzaamai.nl.</p>
-    </div>
+    <span class="eyebrow" data-i18n="reg_eyebrow">Aanmelden</span>
+    <h2 data-i18n="reg_h">De aanmelding is gesloten</h2>
+    <p data-i18n="reg_p">Je kunt je niet meer aanmelden voor deze masterclass. Vragen? Mail naar info@stichtingduurzaamai.nl.</p>
 
     <p class="register-note" data-i18n="sponsor">Stichting Duurzaam AI organiseert en sponsort deze masterclass.</p>
   </div>
@@ -310,8 +289,9 @@ var T = {
   price_eyebrow: { nl: "Kosten", en: "Cost" },
   price_q: { nl: "Deelname aan de masterclass kost slechts € 75 per persoon, inclusief lunch en het volledige dagprogramma.", en: "Participation in the masterclass costs only €75 per person, including lunch and the full day programme." },
   reg_eyebrow: { nl: "Klaar om mee te doen?", en: "Ready to Join?" },
-  reg_h: { nl: "Aanmelden", en: "Register" },
-  reg_p: { nl: "Wil je deelnemen aan deze masterclass? Vul je gegevens in om je aan te melden. Je ontvangt een bevestiging per e-mail.", en: "Would you like to join this masterclass? Fill in your details to register. You'll receive a confirmation by email." },
+  reg_eyebrow: { nl: "Aanmelden", en: "Registration" },
+  reg_h: { nl: "De aanmelding is gesloten", en: "Registration is closed" },
+  reg_p: { nl: "Je kunt je niet meer aanmelden voor deze masterclass. Vragen? Mail naar info@stichtingduurzaamai.nl.", en: "You can no longer register for this masterclass. Questions? Email info@stichtingduurzaamai.nl." },
   f_fn: { nl: "Voornaam *", en: "First name *" },
   f_ln: { nl: "Achternaam *", en: "Last name *" },
   f_em: { nl: "E-mailadres *", en: "Email address *" },
@@ -341,50 +321,7 @@ function setLang(l) {
   document.getElementById('lang-en').classList.toggle('active', lang === 'en');
 }
 
-(function () {
-  var form = document.getElementById('reg-form');
-  var err = document.getElementById('reg-err');
-  var btn = document.getElementById('reg-btn');
-
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    err.style.display = 'none';
-    var fn = document.getElementById('fn').value.trim();
-    var ln = document.getElementById('ln').value.trim();
-    var em = document.getElementById('em').value.trim();
-    if (!fn || !ln || !em) {
-      err.textContent = MSG.err_required[lang];
-      err.style.display = 'block';
-      return;
-    }
-    btn.disabled = true;
-    btn.textContent = lang === 'en' ? 'Sending...' : 'Verwerken...';
-    try {
-      var r = await fetch('/api/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          firstName: fn, lastName: ln, email: em,
-          organization: document.getElementById('org').value.trim(),
-          phone: document.getElementById('ph').value.trim(),
-          language: lang
-        })
-      });
-      if (!r.ok) throw new Error('api');
-      document.getElementById('reg-ok-text').textContent = MSG.ok_text[lang].replace('{email}', em);
-      form.style.display = 'none';
-      document.getElementById('reg-ok').style.display = 'block';
-      document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
-    } catch (ex) {
-      err.textContent = MSG.err_generic[lang];
-      err.style.display = 'block';
-      btn.disabled = false;
-      btn.textContent = T.f_btn[lang];
-    }
-  });
-
-  setLang(lang);
-})();
+setLang(lang);
 </script>
 
 </body>

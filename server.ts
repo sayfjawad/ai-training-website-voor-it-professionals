@@ -33,6 +33,10 @@ async function startServer() {
 
   // --- Registration (no payment) ---
   app.post("/api/register", async (req, res) => {
+    // Registration closed (2026-11-29); set REGISTRATION_OPEN=true to reopen the API
+    if (process.env.REGISTRATION_OPEN !== "true") {
+      return res.status(410).json({ success: false, error: "Registration is closed" });
+    }
     try {
       const body = req.body ?? {};
       if (!body.firstName || !body.lastName || !body.email) {
